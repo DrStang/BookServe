@@ -1228,7 +1228,7 @@ exports.searchBooks = async (req, res) => {
             return res.status(400).json({ error: 'Search query or title required' });
         }
 
-        const googleBooksService = require('../services/googleBooksService');
+        /*const googleBooksService = require('../services/googleBooksService');
 
         let searchQuery = q || '';
         if (!q && title) {
@@ -1264,7 +1264,37 @@ exports.searchBooks = async (req, res) => {
     } catch (error) {
         console.error('Google Books search error:', error);
         res.status(500).json({ error: 'Error searching for books' });
-    }
+    }*/
+      let searchUrl = 'https://openlibrary.org/search.json?';
+
+        if (q) {
+            searchUrl += `q=${encodeURIComponent(q)}`;
+        } else {
+            if (title) searchUrl += `title=${encodeURIComponent(title)}`;
+            if (author) searchUrl += `&author=${encodeURIComponent(author)}`;
+        }
+
+        const response = await axios.get(searchUrl);
+
+        const books = response.data.docs.slice(0, 20).map(doc => ({
+            key: doc.key,
+            title: doc.title,
+            author: doc.author_name ? doc.author_name.join(', ') : 'Unknown',
+            first_publish_year: doc.first_publish_year,
+            isbn: doc.isbn ? doc.isbn[0] : null,
+            isbn_13: doc.isbn ? doc.isbn.find(i => i.length === 13) : null,
+            publisher: doc.publisher ? doc.publisher[0] : null,
+            cover_id: doc.cover_i,
+            cover_url: doc.cover_i
+                ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`
+                : null
+        }));
+
+        res.json({ books, total: response.data.numFound });
+    } catch (error) {
+        console.error('OpenLibrary search error:', error);
+        res.status(500).json({ error: 'Error searching OpenLibrary' });
+    }  
 };
 
 exports.searchOpenLibrary = exports.searchBooks;
