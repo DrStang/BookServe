@@ -1448,7 +1448,7 @@ exports.retryWithCustomSearch = async (req, res) => {
         } catch (err) {
             console.error(`[Manual Retry - SearchArchive failed:`, err.message);
         }    
-        console.log(`[Manual Retry] Downloading through AA for request ${id}`);
+        /*console.log(`[Manual Retry] Downloading through AA for request ${id}`);
 
         try {
             const anna = await getAABook(searchIsbn, searchTitle, searchAuthor);
@@ -1461,7 +1461,7 @@ exports.retryWithCustomSearch = async (req, res) => {
             }
         } catch (err) {
             console.error('[BookRequest - AA] AA failed:', err.message);
-        }
+        }*/
         console.log(`[Manual Retry] AA failed, downloading through Zlib for request ${id}`);
         try {
             const zlib = await getZlib(searchTitle, searchAuthor, searchIsbn);
@@ -1743,7 +1743,7 @@ async function processBookRequest(requestId) {
             console.error(`[BookRequest - SearchArchive failed:`, err.message);
         }    
 
-        console.log(`[BookRequest] Trying AA for "${request.title}"`);
+        /*console.log(`[BookRequest] Trying AA for "${request.title}"`);
 
         try {
             const anna = await getAABook(request.isbn, request.title, request.author);
@@ -1756,7 +1756,7 @@ async function processBookRequest(requestId) {
             }
         } catch (err) {
             console.error('[BookRequest - AA] AA failed:', err.message);
-        }
+        }*/
 
         console.log(`[BookRequest] Trying Zlib for "${request.title}"`);
         try {
