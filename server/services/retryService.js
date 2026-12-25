@@ -83,7 +83,7 @@ class RetryService {
 
             }
 
-            try {
+            /*try {
                 const anna = await getAABook(request.isbn, request.title, request.author);
                 if (anna) {
                     console.log(`[Retry - AA] Updating status to completed for request ${request.id}`);
@@ -95,7 +95,7 @@ class RetryService {
             } catch (err) {
                     console.error('[Retry - AA] AA failed', err.message);
 
-            }
+            }*/
             try {
                 const zlib = await getZlib(request.title, request.author, request.isbn);
                 if (zlib) {
